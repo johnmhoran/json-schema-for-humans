@@ -1,0 +1,11 @@
+template_md_options:
+  properties_table_columns:
+    - Property
+    - Type
+    - Title/Description
+
+  show_heading_numbers: true
+
+  template_name: md
+
+  link_to_reused_ref: false

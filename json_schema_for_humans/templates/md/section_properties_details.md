@@ -13,7 +13,13 @@
         {{ required_badge if sub_property.is_required_property else optional_badge -}}{{ ' ' }}
       {%- endif -%}
       {%- if sub_property is deprecated  -%}~~ {%- endif -%}
-      {%- if sub_property.is_pattern_property %}Pattern {% endif %}Property `{% with schema=sub_property %}{%- include "breadcrumbs.md" %}{% endwith %}`
+      {# {%- if sub_property.is_pattern_property %}Pattern {% endif %}Property `{% with schema=sub_property %}{%- include "breadcrumbs.md" %}{% endwith %}` #}
+
+      {%- if sub_property.is_pattern_property %}Pattern {% endif %} {{ sub_property.title }}
+      {# {{ sub_property.title }} #}
+
+      {# {%- if sub_property.is_pattern_property %}Pattern {% endif %} {{ sub_property.title }} STRAWBERRY {{ sub_property.property_name }} #}
+      {# {%- if sub_property.is_pattern_property %}Pattern {% endif %} {{ sub_property.title }} <br />{% with schema=sub_property %}{% endwith %} APPLE #}
       {%- if sub_property is deprecated -%}~~{%- endif -%}
     {%- endfilter %}
   {%- endfilter %}

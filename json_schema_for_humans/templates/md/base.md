@@ -1,12 +1,13 @@
 {% set depth = 0 %}
-{{ schema.keywords.get("title").literal | default("Schema Docs") | md_heading(depth) }}
+{% set title_text = schema.keywords.get("title").literal | default("Schema Docs") %}
+# {{ title_text }}
+{# <span style='color:#cc6600'>**title_text = {{ title_text }}</span> #}
+{% include "purl-intro.md" %}
 {% set contentBase %}
 {% with schema=schema, skip_headers=False, depth=depth %}
     {% include "content.md" %}
 {% endwith %}
 {% endset %}
-
-{{ md_get_toc() }}
 
 {{ contentBase }}
 

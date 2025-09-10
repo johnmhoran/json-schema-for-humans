@@ -15,7 +15,23 @@
 {%- if not skip_headers %}
 
 {% if schema.title and schema.title | length > 0 %}
-**Title:** {{ schema.title }}
+{% set breadcrumbs %}{% include "breadcrumbs.md" %}{% endset %}
+{% if breadcrumbs | trim | length > 0 %}
+{# 2025-08-28 Thursday 16:00:22.  Replace breacrumbs with title! #}
+{# <span style='color:#ff0000'>**Property:**</span>&nbsp; {% include "breadcrumbs.md" %} -- [{{ schema.title }}] #}
+{# <span style='background-color:#00ff00'>{{ schema.title }}</span> #}
+<span style='font-weight: 500; font-size: 18px;'>Property:&nbsp; {% include "breadcrumbs.md" %}</span>
+{#
+{% if breadcrumbs.count('>') > 5 %}
+<br /><span style='color:#ff0000'>**breadcrumbs.split('>')|length** = {{ breadcrumbs.split('>')|length - 1 }}</span>
+{% endif %}
+#}
+{# <br /><span style='color:#0052cc'>**breadcrumbs.split('>')|length** = {{ breadcrumbs.split('>')|length - 1 }}</span> #}
+{#
+{% else %}
+<span style='color:#cc0099'>**Title:**&nbsp; {{ schema.title }}</span>
+#}
+{% endif %}
 {% endif %}
 
 {{ schema | md_type_info_table | md_generate_table }}

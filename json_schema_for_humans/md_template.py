@@ -138,6 +138,7 @@ def array_items(schema: SchemaNode, title: str) -> List[List[str]]:
     items = [[title]]
     for i, item in enumerate(schema.array_items):
         item_label = item.name_for_breadcrumbs or f"{title} {i}"
+        # item_label = f"{title} {i} WHERE AM I?"
         item_html_id = item.html_id
         items.append([f"[{item_label}](#{item_html_id})"])
 
@@ -239,6 +240,9 @@ class MarkdownTemplate(object):
 
         # compute heading, for each depth get last level, and increment level of asked depth
         heading_numbers = ""
+        # 2025-08-26 Tuesday 16:55:40.  Do not add numbering.
+        # heading_numbers = "6."
+        # heading_numbers = "7."
         for curDepth in range(0, depth + 1):
             if curDepth in self.headings:
                 if curDepth == depth:
@@ -247,6 +251,15 @@ class MarkdownTemplate(object):
                 self.headings[curDepth] = 1
             if curDepth != 0:
                 heading_numbers += f"{self.headings[curDepth]}."
+
+                # NEVER MIND!
+                # # 2025-08-28 Thursday 16:18:30.  Remove the period '.' only for top-level
+                # if curDepth == 1:
+                #     heading_numbers += f"{self.headings[curDepth]}"
+                # else:
+                #     heading_numbers += f"{self.headings[curDepth]}."
+
+                # heading_numbers += f"{self.headings[curDepth]}."
 
         # markdown menu depth
         menu = "#" * min((depth + 1), 6)
@@ -259,7 +272,15 @@ class MarkdownTemplate(object):
         else:
             if self.config.template_md_options.get("show_heading_numbers"):
                 menu += f' <a name="{html_id}"></a>{heading_numbers} {title}'
+                # menu += f' <a name="{html_id}"></a>{heading_numbers} {title} -- TITLE = {title}'
+                # if depth > 4:
+                #     # menu += f' <a name="{html_id}"></a>{heading_numbers} {title} <span style="color: #ff0000;">html_id = {html_id}</span>'
+                #     # menu += f' <a name="{html_id}"></a>{heading_numbers} {title} <span style="color: #ff0000;">Property = {property}</span>'
+                #     menu += f' <a name="{html_id}"></a> <span style="color: #ff0000;">[This was {heading_numbers} {title} but will be deleted.]</span>'
+                # else:
+                #     menu += f' <a name="{html_id}"></a>{heading_numbers} {title} <span style="color: #ff0000;">APPLE title = {title}</span>'
             else:
+                # menu += f' <a name="{html_id}"></a>{title} <span style="color: #ff0000;">BANANA</span> <span style="background-color: #ffff33;">title={title}!<\span>'
                 menu += f' <a name="{html_id}"></a>{title}'
 
         # store current heading in toc
@@ -270,6 +291,8 @@ class MarkdownTemplate(object):
 
         if nested:
             menu += "</strong>"
+
+        # print(f"\nmenu = \n\n{menu}\n")
         return menu
 
     def get_toc(self) -> str:
