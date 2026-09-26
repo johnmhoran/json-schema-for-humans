@@ -175,3 +175,28 @@ body {
 .highlight .vi { color: #bb60d5 } /* Name.Variable.Instance */
 .highlight .vm { color: #bb60d5 } /* Name.Variable.Magic */
 .highlight .il { color: #40a070 } /* Literal.Number.Integer.Long */
+
+{% comment %} 2025-08-07 Thursday 15:50:16.  JMH> {% endcomment %}
+.card-header {
+    padding: 0px !important;
+    /*padding: 10px !important;*/
+    padding-left: 10px !important;
+}
+
+.card-body {
+    padding: 0px !important;
+    /*padding: 10px !important;*/
+    padding-left: 10px !important;
+}
+
+.markdown-body .highlight pre, .markdown-body pre {
+    padding: 10px !important;
+}
+
+.language-json pre, .highlight pre, pre {
+    padding: 10px !important;
+}
+
+.examples {
+    padding: 10px !important;
+}
